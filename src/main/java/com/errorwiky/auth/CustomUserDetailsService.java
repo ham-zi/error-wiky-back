@@ -8,10 +8,15 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
-    private final UserRepository users;
-    public CustomUserDetailsService(UserRepository users) { this.users = users; }
-    @Override public UserDetails loadUserByUsername(String username) {
-        return users.findByLoginId(username).map(CustomUserPrincipal::new)
-                .orElseThrow(() -> new UsernameNotFoundException("사용자를 찾을 수 없습니다."));
-    }
+	private final UserRepository users;
+
+	public CustomUserDetailsService(UserRepository users) {
+		this.users = users;
+	}
+
+	@Override
+	public UserDetails loadUserByUsername(String username) {
+		return users.findByLoginId(username).map(CustomUserPrincipal::new)
+				.orElseThrow(() -> new UsernameNotFoundException("사용자를 찾을 수 없습니다."));
+	}
 }
